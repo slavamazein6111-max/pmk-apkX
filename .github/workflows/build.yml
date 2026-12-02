@@ -224,6 +224,12 @@ jobs:
                   super.onCreate(savedInstanceState);
                   // игнорируем системный размер шрифта, чтобы текст не раздувался на других телефонах
                   getBridge().getWebView().getSettings().setTextZoom(100);
+                  // без «резинки»/свечения при свайпе и без меню по долгому нажатию — чтобы не было видно, что это веб-страница
+                  getBridge().getWebView().setOverScrollMode(android.view.View.OVER_SCROLL_NEVER);
+                  getBridge().getWebView().setLongClickable(false);
+                  getBridge().getWebView().setHapticFeedbackEnabled(false);
+                  getBridge().getWebView().setVerticalScrollBarEnabled(false);
+                  getBridge().getWebView().setHorizontalScrollBarEnabled(false);
               }
           }
           EOF4

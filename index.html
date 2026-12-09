@@ -6,7 +6,7 @@
 /*const APP_VERSION='0.5.2'*/
 /*const APP_CHANNEL='release'*/
 /*const APP_OTA='0'*/
-window.HTML_REV=24;
+window.HTML_REV=30;
 (function(){try{
 if(window.__pmkOta)return;
 var K3='const APP_OTA',m3=(document.currentScript.textContent.match(new RegExp(K3+"='([^']*)'"))||[])[1];
@@ -390,6 +390,147 @@ html.lite .snow i,html.lite .garland i{animation:none}
 @media (prefers-reduced-motion:reduce){.snow i,.garland i{animation:none}}
 </style>
 
+<style id="glass-ref">
+/* ===== Стекло как на референсе (HTML_REV 25): тёмное матовое стекло, тонкая светящаяся рамка цвета обоев, диагональный блик, косые плиты на фоне. Только стандартные обои: Майнкрафт и Новый год не трогаем ===== */
+:root{--gl-hi:rgba(255,255,255,.2);--gl-lo:rgba(255,255,255,.04);--gl-fill:rgba(255,255,255,.05);--gl-edge:rgba(255,255,255,.3);--gl-bd:color-mix(in srgb,var(--accent) 62%,transparent);--gl-glow:color-mix(in srgb,var(--accent) 38%,transparent);--gl-sh:rgba(0,0,0,.42);--sl-a:color-mix(in srgb,var(--accent) 13%,transparent);--sl-b:rgba(0,0,0,.26)}
+html.lt{--gl-hi:rgba(255,255,255,.95);--gl-lo:rgba(255,255,255,.45);--gl-fill:rgba(255,255,255,.5);--gl-edge:#fff;--gl-bd:color-mix(in srgb,var(--accent) 55%,transparent);--gl-glow:color-mix(in srgb,var(--accent) 26%,transparent);--gl-sh:rgba(60,50,110,.18);--sl-a:color-mix(in srgb,var(--accent) 10%,transparent);--sl-b:rgba(255,255,255,.55)}
+
+/* фон: тёмная база, мягкое свечение в углах и две косые плиты */
+html:not(.mc):not(.ny) body::before{background:radial-gradient(70% 38% at 96% 2%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 70%),radial-gradient(80% 40% at 0% 100%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%),linear-gradient(180deg,var(--g0,#040102) 0%,var(--g1,#12050a) 55%,var(--g2,#2a0a10) 100%)}
+html:not(.mc):not(.ny) body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(166deg,transparent 0 63%,var(--sl-a) 63% 100%),linear-gradient(34deg,transparent 0 80%,var(--sl-b) 80% 100%)}
+
+/* шапка: стеклянная панель со скруглённым низом и светящейся кромкой */
+html:not(.mc):not(.ny) header{background:linear-gradient(225deg,var(--gl-hi) 0%,var(--gl-lo) 55%,transparent 100%),color-mix(in srgb,var(--g0,#040102) 40%,var(--g1,#12050a));border-radius:0 0 30px 30px;border-bottom:1px solid var(--gl-bd);box-shadow:0 10px 30px -10px var(--gl-sh),0 6px 26px -8px var(--gl-glow),inset 0 -1px 16px -6px var(--gl-glow)}
+html:not(.mc):not(.ny) .days{border-bottom:0}
+html:not(.mc):not(.ny) .today{background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--text);border:1px solid var(--gl-bd);box-shadow:0 0 12px -2px var(--gl-glow),inset 0 1px 0 var(--gl-edge)}
+html:not(.mc):not(.ny) .bell{background:linear-gradient(225deg,var(--gl-hi),var(--gl-lo)),var(--gl-fill);border:1px solid rgba(var(--fg),.16);box-shadow:inset 0 1px 0 var(--gl-edge)}
+html:not(.mc):not(.ny) .bell.on{background:color-mix(in srgb,var(--accent) 30%,transparent);color:var(--text);border-color:var(--gl-bd);box-shadow:0 0 14px -2px var(--gl-glow),inset 0 1px 0 var(--gl-edge)}
+html:not(.mc):not(.ny) .bell.on::after{background:var(--accent);border-color:var(--bg)}
+
+/* переключатель режимов и дни: активный пункт = стеклянная плашка с рамкой и свечением */
+html:not(.mc):not(.ny) .seg{background:rgba(var(--fg),.07);border:1px solid rgba(var(--fg),.12);box-shadow:inset 0 1px 6px -2px var(--gl-sh)}
+html:not(.mc):not(.ny) .seg button.on{color:var(--text);font-weight:650}
+html:not(.mc):not(.ny) .seg-i,html:not(.mc):not(.ny) .d-i{background:linear-gradient(225deg,var(--gl-hi),var(--gl-lo)),color-mix(in srgb,var(--accent) 22%,transparent);border:1px solid var(--gl-bd)}
+html:not(.mc):not(.ny) .d-i{border-radius:16px}
+html:not(.mc):not(.ny) .d-i::before{content:"";position:absolute;left:28%;right:28%;bottom:-7px;height:3px;border-radius:3px;background:var(--text);box-shadow:0 0 10px 1px var(--accent)}
+html:not(.mc):not(.ny) .d{border-radius:16px}
+html:not(.mc):not(.ny) .d.on,html:not(.mc):not(.ny) .d.on b,html:not(.mc):not(.ny) .d.on small{color:var(--text)}
+html:not(.mc):not(.ny) .d.on small{opacity:.7}
+html:not(.mc):not(.ny) .d.on.has::after{background:var(--accent);opacity:1}
+
+/* карточки пар */
+html:not(.mc):not(.ny) .row:not(.kl):not(.brk) .card{background:linear-gradient(225deg,var(--gl-hi) 0%,var(--gl-lo) 42%,transparent 100%),var(--gl-fill);border:1px solid color-mix(in srgb,var(--accent) 36%,rgba(var(--fg),.1));box-shadow:inset 0 1px 0 var(--gl-edge),inset 0 0 22px -10px var(--gl-glow),0 8px 22px -12px var(--gl-sh)}
+html:not(.mc):not(.ny) .row.kl .card,html:not(.mc):not(.ny) .row.brk .card{background:transparent;border:1px dashed color-mix(in srgb,var(--accent) 40%,transparent);box-shadow:none}
+html:not(.mc):not(.ny) .row.now:not(.kl):not(.brk) .card{position:relative;background:linear-gradient(225deg,color-mix(in srgb,var(--accent) 40%,rgba(255,255,255,.1)) 0%,color-mix(in srgb,var(--accent) 13%,transparent) 55%,transparent 100%),var(--gl-fill);border:1px solid var(--accent);color:var(--text);box-shadow:inset 0 1px 0 var(--gl-edge),inset 0 0 28px -8px var(--gl-glow),0 0 26px -4px var(--gl-glow),0 10px 26px -12px var(--gl-sh)}
+html:not(.mc):not(.ny) .row.now:not(.kl):not(.brk) .card::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:3px;border-radius:0 3px 3px 0;background:var(--text);box-shadow:0 0 12px 1px var(--accent)}
+html:not(.mc):not(.ny) .row.brk.now .card{background:color-mix(in srgb,var(--accent) 14%,transparent);border:1px solid var(--accent);box-shadow:0 0 20px -6px var(--gl-glow)}
+html:not(.mc):not(.ny) .row.now .card .badge{background:var(--accent);color:var(--on)}
+html:not(.mc):not(.ny) .row.now .meta .a{background:rgba(var(--fg),.16);color:var(--text)}
+html:not(.mc):not(.ny) .row.now .halves .h{background:rgba(var(--fg),.14)}
+html:not(.mc):not(.ny) .row.now .halves .h.on{background:var(--accent);color:var(--on)}
+html:not(.mc):not(.ny) .row.now .halves .hb.on{color:var(--warn)}
+html:not(.mc):not(.ny) .t::after{background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--accent) 40%,transparent) 22%,color-mix(in srgb,var(--accent) 40%,transparent) 78%,transparent)}
+html:not(.mc):not(.ny) .row.now .t::before{box-shadow:0 0 0 4px var(--accent-soft),0 0 12px var(--accent)}
+
+/* прогресс: светящаяся полоса с кружком на конце */
+html:not(.mc):not(.ny) .bar{height:4px;border-radius:4px;overflow:visible;background:rgba(var(--fg),.14)}
+html:not(.mc):not(.ny) .bar i{position:relative;border-radius:4px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 45%,transparent),var(--accent));box-shadow:0 0 10px var(--gl-glow)}
+html:not(.mc):not(.ny) .bar i::after{content:"";position:absolute;right:-5px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--text);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent),0 0 10px var(--accent)}
+html:not(.mc):not(.ny) #out.enter .bar i::after{opacity:0}
+html:not(.mc):not(.ny) .bar.brk i,html:not(.mc):not(.ny) .row.now .bar.brk i{background:linear-gradient(90deg,transparent,var(--warn))}
+html:not(.mc):not(.ny) .bar.brk i::after{box-shadow:0 0 0 3px color-mix(in srgb,var(--warn) 35%,transparent),0 0 10px var(--warn)}
+
+/* окна: плавающая стеклянная панель с тремя точками, как в референсе */
+html:not(.mc):not(.ny) .sheet{position:relative;width:calc(100% - 16px);margin:0 0 8px;padding-top:24px;border-radius:30px;border:1px solid var(--gl-bd);background:linear-gradient(225deg,var(--gl-hi) 0%,var(--gl-lo) 40%,transparent 100%),color-mix(in srgb,var(--s1,#2a0c12) 97%,#000)!important;box-shadow:0 0 34px -8px var(--gl-glow),inset 0 1px 0 var(--gl-edge),inset 0 0 26px -12px var(--gl-glow)}
+html:not(.mc):not(.ny) .sheet::before{content:"";position:absolute;left:24px;top:12px;width:6px;height:6px;border-radius:50%;background:#ff5f57;box-shadow:11px 0 #febc2e,22px 0 #28c840;pointer-events:none}
+@media(min-width:700px){html:not(.mc):not(.ny) .sheet{width:100%;margin:0}}
+html:not(.mc):not(.ny) .sheet #q{border:1px solid rgba(var(--fg),.14)}
+html:not(.mc):not(.ny) .srow{border-bottom:0;background:linear-gradient(90deg,transparent,rgba(var(--fg),.22) 18%,rgba(var(--fg),.22) 82%,transparent) bottom/100% 1px no-repeat}
+html:not(.mc):not(.ny) .list button.on{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 22%,transparent),transparent);color:var(--text);box-shadow:inset 3px 0 0 var(--accent)}
+html:not(.mc):not(.ny) .stabs button{border:1px solid rgba(var(--fg),.12)}
+html:not(.mc):not(.ny) .stabs button.on{background:color-mix(in srgb,var(--accent) 24%,transparent);color:var(--text);border-color:var(--gl-bd);box-shadow:0 0 12px -3px var(--gl-glow)}
+html:not(.mc):not(.ny) .stabs button.on .beta{background:var(--accent);color:var(--on)}
+html:not(.mc):not(.ny) .btn,html:not(.mc):not(.ny) #stale .stl-b{background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--text);border:1px solid var(--gl-bd);box-shadow:0 0 14px -4px var(--gl-glow),inset 0 1px 0 var(--gl-edge)}
+html:not(.mc):not(.ny) .dgrid .btn.alt{background:rgba(var(--fg),.1);border-color:rgba(var(--fg),.16);box-shadow:none}
+html:not(.mc):not(.ny) .sw input:checked+i{background:var(--accent);box-shadow:0 0 12px -2px var(--accent)}
+html:not(.mc):not(.ny) .updb{border:1px solid var(--gl-bd);background:linear-gradient(225deg,var(--gl-hi),transparent 60%),color-mix(in srgb,var(--accent) 14%,transparent);box-shadow:0 0 18px -6px var(--gl-glow)}
+html:not(.mc):not(.ny) .offb{border:1px solid rgba(var(--fg),.14)}
+html:not(.mc):not(.ny) .toast{background:linear-gradient(225deg,var(--gl-hi),var(--gl-lo)),color-mix(in srgb,var(--s1,#2a0c12) 94%,#000);color:var(--text);border:1px solid var(--gl-bd);box-shadow:0 0 22px -6px var(--gl-glow),0 10px 30px -8px var(--gl-sh)}
+
+/* выбор обоев: каждое превью — мини-стекло с рамкой своего цвета */
+html:not(.mc):not(.ny) .wall span{position:relative;overflow:hidden;border-radius:16px;border:1px solid color-mix(in srgb,var(--ac,var(--accent)) 70%,transparent);box-shadow:0 0 10px -3px var(--ac,var(--accent))}
+html:not(.mc):not(.ny) .wall span::before{content:"";position:absolute;inset:0;background:linear-gradient(225deg,rgba(255,255,255,.32),transparent 55%)}
+html:not(.mc):not(.ny) .wall span i{position:relative;box-shadow:0 0 8px var(--ac,var(--accent))}
+html:not(.mc):not(.ny) .wall.on span{box-shadow:0 0 0 2px var(--s0,#1d0a0f),0 0 0 4px var(--ac,var(--accent)),0 0 16px 2px var(--ac,var(--accent))}
+
+/* ===== мелкие детали (HTML_REV 26) ===== */
+html:not(.mc):not(.ny) ::selection{background:color-mix(in srgb,var(--accent) 40%,transparent)}
+html:not(.mc):not(.ny) .meta .a,html:not(.mc):not(.ny) .halves .h{border:1px solid rgba(var(--fg),.14)}
+html:not(.mc):not(.ny) .halves .hb{opacity:.8}
+html:not(.mc):not(.ny) .row.now .halves .h.on{border-color:transparent;box-shadow:0 0 10px -2px var(--accent)}
+html:not(.mc):not(.ny) .sheet #q:focus{border-color:var(--gl-bd);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+html:not(.mc):not(.ny) .sw i{border:1px solid rgba(var(--fg),.14)}
+html:not(.mc):not(.ny) .star.on{filter:drop-shadow(0 0 6px rgba(245,165,36,.55))}
+html:not(.mc):not(.ny) .mainback{border:1px solid color-mix(in srgb,var(--accent) 42%,transparent);background:linear-gradient(225deg,var(--gl-hi),transparent 70%),color-mix(in srgb,var(--accent) 14%,transparent);box-shadow:0 0 14px -5px var(--gl-glow)}
+html:not(.mc):not(.ny) .sk{border:1px solid rgba(var(--fg),.08);border-radius:var(--r)}
+html:not(.lt):not(.mc):not(.ny) .brand i{text-shadow:0 0 14px var(--gl-glow)}
+html:not(.lt):not(.mc):not(.ny) .row.now .t b{text-shadow:0 0 12px var(--gl-glow)}
+html:not(.mc):not(.ny) .row.now .t b{font-weight:650}
+html:not(.mc):not(.ny) .list button:active,html:not(.mc):not(.ny) .stabs button:active,html:not(.mc):not(.ny) .mainback:active{transform:scale(.97)}
+html:not(.mc):not(.ny) .devpill{background:color-mix(in srgb,var(--s1,#2a0c12) 92%,#000);color:var(--text);border:1px solid var(--gl-bd);box-shadow:0 0 14px -4px var(--gl-glow)}
+html:not(.mc):not(.ny) .shead{padding-bottom:10px}
+/* экран «версия устарела» в том же стекле */
+html:not(.mc):not(.ny) #stale{background:radial-gradient(70% 45% at 50% 0%,color-mix(in srgb,var(--accent) 24%,transparent),transparent 70%),var(--bg)}
+html:not(.mc):not(.ny) #stale .stl-i{background:linear-gradient(225deg,var(--gl-hi),var(--gl-lo)),color-mix(in srgb,var(--accent) 20%,transparent);border:1px solid var(--gl-bd);color:var(--text);box-shadow:0 0 28px -4px var(--gl-glow),inset 0 1px 0 var(--gl-edge)}
+html:not(.mc):not(.ny) #stale .stl-bar{overflow:visible;border-radius:9px;background:rgba(var(--fg),.14)}
+html:not(.mc):not(.ny) #stale .stl-bar i{border-radius:9px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 45%,transparent),var(--accent));box-shadow:0 0 10px var(--gl-glow)}
+
+/* ===== «живое» стекло (HTML_REV 27): только opacity, без перерисовки теней ===== */
+html:not(.mc):not(.ny) .row.now:not(.kl):not(.brk) .c::after{content:"";position:absolute;left:0;right:0;top:0;bottom:10px;border-radius:var(--r);pointer-events:none;box-shadow:0 0 34px 3px var(--gl-glow);opacity:.3;will-change:opacity;animation:glBreath 3.8s ease-in-out infinite;animation-delay:calc(var(--ph,0ms)*-1)}
+@keyframes glBreath{50%{opacity:.85}}
+html.scr:not(.mc):not(.ny) .row.now .c::after,html.busy:not(.mc):not(.ny) .row.now .c::after,body:has(.ov.show) .row.now .c::after{animation-play-state:paused}
+html:not(.mc):not(.ny) header.sc{border-bottom-color:var(--accent);box-shadow:0 12px 30px -10px var(--gl-sh),0 6px 30px -6px var(--gl-glow),inset 0 -1px 18px -6px var(--gl-glow)}
+html:not(.mc):not(.ny) .d.tod:not(.on){box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent)}
+@media (prefers-reduced-motion:reduce){html .row.now .c::after{animation:none;opacity:.5}}
+
+/* ===== Новая расстановка (HTML_REV 29): всё, чем пользуешься часто, — внизу под большим пальцем ===== */
+.dock{position:fixed;z-index:30;left:50%;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:min(calc(100% - 16px),624px);transform:translateX(-50%);padding:6px 10px 10px;border-radius:28px;background:color-mix(in srgb,var(--g1,#12050a) 94%,#000);border:1px solid var(--line)}
+.dock .days{margin:0 -10px;padding:6px 10px 13px;border-bottom:0}
+.drow{display:flex;align-items:center;gap:8px}
+.drow .seg{flex:1;min-width:0}
+.drow .seg button{padding:9px 0;font-size:13px;white-space:nowrap}
+.dock .today{flex:none;width:42px;height:42px;padding:0;border-radius:50%;display:grid;place-items:center}
+.dock .today svg{display:block}
+#main{padding-bottom:calc(168px + env(safe-area-inset-bottom,0px))}
+header .top{padding:12px 0}
+.toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
+.devpill{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
+body.pre .dock{opacity:0}
+body.rev .dock{transition:opacity .6s ease-out .25s}
+html.mc .dock{background:#262626;border:2px solid #000;border-radius:0;box-shadow:0 -2px 0 rgba(255,255,255,.25)}
+html:not(.mc):not(.ny) .dock{--dk:color-mix(in srgb,var(--g1,#12050a) 90%,#000);background:linear-gradient(225deg,var(--gl-hi),var(--gl-lo) 55%,transparent),var(--dk);border:1px solid var(--gl-bd);box-shadow:0 0 30px -8px var(--gl-glow),0 14px 30px -10px var(--gl-sh),inset 0 1px 0 var(--gl-edge),inset 0 0 22px -12px var(--gl-glow)}
+html.lt:not(.mc):not(.ny) .dock{--dk:color-mix(in srgb,var(--g1,#fff) 94%,#fff)}
+html:not(.mc):not(.ny) header{border-radius:0 0 26px 26px}
+html.mc .dock .today{width:42px!important;padding:0!important;font-size:0!important}
+html.mc .dock .today svg{width:18px;height:18px}
+/* ===== Настройки (HTML_REV 30): шестерёнка вместо колокольчика и режим «Кнопки сверху» ===== */
+#bell.ring svg{animation:gspin .7s var(--spring);transform-origin:50% 50%}
+@keyframes gspin{from{transform:rotate(-120deg)}}
+.uim{padding:12px 0 2px}
+.uim button{flex:1;justify-content:center;padding:9px 10px}
+html.uitop .dock{position:static!important;left:auto!important;bottom:auto!important;transform:none!important;width:auto!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;display:flex;flex-direction:column}
+html.uitop .dock .drow{order:-1;padding:2px 0 4px}
+html.uitop .dock .days{margin:0 -18px;padding:10px 18px 12px}
+html.uitop #main{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+html.uitop .toast{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+html.uitop .devpill{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+/* переключатель «Группа / Преподаватель / Аудитория»: ширина кнопки = текст + одинаковые поля, свободное место делится поровну — плашка ложится ровно, текст не упирается в края */
+.drow .seg button{flex:1 1 auto;min-width:0;padding:9px 6px;text-align:center}
+@media (max-width:350px){.drow .seg button{font-size:12px;padding:9px 4px;letter-spacing:-.01em}}
+/* Майнкрафт: свои кнопки с рамками и пиксельный шрифт — тот же принцип, шрифт чуть меньше, чтобы «Преподаватель» не обрезалось */
+html.mc .drow .seg button{flex:1 1 auto!important;min-width:0;white-space:nowrap;font-size:11px!important;padding-left:6px!important;padding-right:6px!important}
+@media (max-width:370px){html.mc .drow .seg button{font-size:10px!important;padding-left:4px!important;padding-right:4px!important}}
+</style>
 </head>
 <body class="pre hb">
 <div class="aur" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -398,11 +539,13 @@ html.lite .snow i,html.lite .garland i{animation:none}
 <header>
   <div class="garland" aria-hidden="true"><i></i><i></i></div>
   <div class="wrap">
-    <div class="top"><div class="brand">Расписание<i>ПМК</i><em class="beta">beta</em></div><div class="acts"><button class="bell snd" id="snd" aria-label="Звук включён" aria-pressed="false"><svg class="s-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg><svg class="s-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg></button><button class="bell" id="bell" aria-label="Напоминания"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1112 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a1.9 1.9 0 003.4 0"/></svg></button><button class="today" id="today">Сегодня</button></div></div>
-    <div class="seg" id="seg"><button data-m="group">Группа</button><button data-m="teacher">Преподаватель</button><button data-m="aud">Аудитория</button></div>
-    <div class="days" id="days"></div>
+    <div class="top"><div class="brand">Расписание<i>ПМК</i><em class="beta">beta</em></div><div class="acts"><button class="bell snd" id="snd" aria-label="Звук включён" aria-pressed="false"><svg class="s-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg><svg class="s-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg></button><button class="bell" id="bell" aria-label="Настройки" title="Настройки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></button></div></div>
   </div>
 </header>
+<nav class="dock" id="dock" aria-label="Навигация">
+  <div class="days" id="days"></div>
+  <div class="drow"><div class="seg" id="seg"><button data-m="group">Группа</button><button data-m="teacher">Преподаватель</button><button data-m="aud">Аудитория</button></div><button class="today" id="today" aria-label="Сегодня" title="Сегодня"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/></svg></button></div>
+</nav>
 
 <main class="wrap" id="main">
   <div id="updbox"></div>
@@ -424,6 +567,18 @@ let API='https://api.pmkspo.ru/v1/schedule';
 try{const o=JSON.parse(localStorage.getItem('pmk-dev')||'{}');if(o.api)API=o.api}catch(e){}
 const PATS=[d=>`${API}?date=${d}`,d=>`${API}/${d}`,d=>`${API}?day=${d}`,d=>`${API}?d=${d}`];
 const $=id=>document.getElementById(id);
+/* ===== Режим интерфейса: 'bottom' — кнопки снизу (по умолчанию), 'top' — кнопки сверху (стандартный) ===== */
+const UI_KEY='pmk-ui';
+let uiMode=(()=>{try{return localStorage.getItem(UI_KEY)==='top'?'top':'bottom'}catch(e){return 'bottom'}})();
+function applyUi(m){
+uiMode=m==='top'?'top':'bottom';
+const dk=$('dock'),hd=document.querySelector('header'),hw=hd&&hd.querySelector('.wrap');if(!dk||!hw)return;
+document.documentElement.classList.toggle('uitop',uiMode==='top');
+if(uiMode==='top'){if(dk.parentNode!==hw)hw.appendChild(dk)}else if(dk.previousElementSibling!==hd)hd.after(dk);
+requestAnimationFrame(()=>{try{moveInd(true);moveDay(true)}catch(e){}});
+}
+function setUi(m){try{localStorage.setItem(UI_KEY,m==='top'?'top':'bottom')}catch(e){}applyUi(m)}
+applyUi(uiMode);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const st={mode:'group',ent:{group:'',teacher:'',aud:''},day:'',base:''};
 const days=new Map();               // date -> {date,msg,gmsg,lessons,at}
@@ -532,7 +687,7 @@ let set={on:false,main:'',mainName:'',lead:5,eve:true,eveT:'20:00',morn:true,mor
 try{set={...set,...JSON.parse(localStorage.getItem('pmk-set')||'{}')}}catch(e){}
 set.pred=false;
 document.addEventListener('visibilitychange',()=>document.documentElement.classList.toggle('hid',document.hidden));
-const APP_VERSION='0.5.2';const APP_CHANNEL='release';const APP_OTA='0';const BETA_LABEL=APP_CHANNEL==='test'?'test':'beta';document.querySelectorAll('.beta').forEach(e=>{e.textContent=BETA_LABEL});const UI_VERSION='0.5.10';
+const APP_VERSION='0.5.2';const APP_CHANNEL='release';const APP_OTA='0';const BETA_LABEL=APP_CHANNEL==='test'?'test':'beta';document.querySelectorAll('.beta').forEach(e=>{e.textContent=BETA_LABEL});const UI_VERSION='0.5.11';
 const TG_URL='https://t.me/slvdevvv';
 const hx=h=>{h=h.replace('#','');if(h.length==3)h=[...h].map(c=>c+c).join('');return[0,2,4].map(i=>parseInt(h.slice(i,i+2),16))};
 const mix=(a,b,t)=>{const A=hx(a),B=hx(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
@@ -574,6 +729,7 @@ if(w.v)Object.entries(w.v).forEach(([k,v])=>st.setProperty(k,v));
 st.colorScheme=w.v?(w.dark?'dark':'light'):'';
 document.documentElement.classList.toggle('mc',w.id==='minecraft');
 document.documentElement.classList.toggle('ny',w.id==='newyear');
+document.documentElement.classList.toggle('lt',!!w.v&&!w.dark);
 try{planSoon()}catch(e){}
 const m=document.querySelector('meta[name=theme-color]');
 if(m)m.content=w.v?w.v['--bg']:'#0b0405';
@@ -693,7 +849,7 @@ if(!day&&netOff){
 const nb=nearest(st.day);
 $('sub').textContent=dlabel;
 $('out').__rk=0;$('out').innerHTML=`<div class="empty"><div class="e">📴</div><p>Нет подключения к интернету</p>
-<small>Этот день не сохранён для офлайн-режима. Загрузить расписание заранее можно в настройках — кнопка 🔔 вверху.</small>
+<small>Этот день не сохранён для офлайн-режима. Загрузить расписание заранее можно в настройках — кнопка ⚙️ вверху.</small>
 ${nb?`<button class="btn" onclick="go('${nb}')">К ${fmt(nb,{day:'numeric',month:'long'})} (есть в памяти)</button>`:''}
 <button class="btn" style="margin-left:8px;background:var(--line);color:var(--text)" onclick="retry()">Повторить</button></div>`;
 return;
@@ -1022,7 +1178,7 @@ for(const n of part){try{await LN.schedule({notifications:[mk(n)]});ok++;keep.ad
 }
 }
 dlog('plan: '+ok+'/'+list.length+(window.__planErr?' ✗ '+window.__planErr:''));
-if(window.__noExact&&!window.__exactToast){window.__exactToast=1;toast('Включите точные будильники','🔔 → Напоминания → «Точные будильники», иначе Android задерживает уведомления')}
+if(window.__noExact&&!window.__exactToast){window.__exactToast=1;toast('Включите точные будильники','⚙️ → Настройки → «Точные будильники», иначе Android задерживает уведомления')}
 }
 const stale=mine.filter(n=>!keep.has(n.id));
 if(stale.length)await LN.cancel({notifications:stale.map(n=>({id:n.id}))});
@@ -1396,9 +1552,9 @@ if(native&&window.__noExact&&!lastDenied)hint='Разрешите точные �
 const row=(t,sub,r,a='')=>`<div class="srow"${a}><div><b>${t}</b>${sub?`<small>${sub}</small>`:''}</div>${r}</div>`;
 const sw=k=>`<label class="sw"><input type="checkbox" data-k="${k}"${set[k]?' checked':''}><i></i></label>`;
 const tm=(k,v)=>`<div style="display:flex;align-items:center"><input class="tm" type="time" data-k="${k}" value="${v}">`;
-let h=`<div class="shead"><h3>${setTab==='shop'?'Темы':'Напоминания'}</h3><button data-a="close">Готово</button></div><div class="stabs"><button data-tab="rem" class="${setTab==='rem'?'on':''}">Напоминания</button><button data-tab="shop" class="${setTab==='shop'?'on':''}">Темы</button></div><div class="sbody">`;
+let h=`<div class="shead"><h3>${setTab==='shop'?'Темы':'Настройки'}</h3><button data-a="close">Готово</button></div><div class="stabs"><button data-tab="rem" class="${setTab==='rem'?'on':''}">Настройки</button><button data-tab="shop" class="${setTab==='shop'?'on':''}">Темы</button></div><div class="sbody">`;
 const sw0=w=>{const sh=SHOP.find(s=>s.id===w.id),im=sh&&sh.img,bg=im?`url(${im}) center/cover no-repeat`:w.v?w.v['--bg']:'linear-gradient(135deg,#ea3a30,#a3206f 55%,#12050a)',ac=w.v?w.v['--accent']:'#ff5a5f';
-return `<button class="wall${set.wall===w.id?' on':''}" data-wall="${w.id}"><span style="background:${bg}">${im?'':`<i style="background:${ac}"></i>`}</span>${w.name}</button>`};
+return `<button class="wall${set.wall===w.id?' on':''}" data-wall="${w.id}"><span style="background:${bg};--ac:${ac}">${im?'':`<i style="background:${ac}"></i>`}</span>${w.name}</button>`};
 if(setTab==='shop'){
 if(!themesOn)h+=`<div class="shopbox"><b>Раздел в разработке</b><small>Здесь появятся тематические темы оформления.</small></div>`;
 else{
@@ -1406,6 +1562,7 @@ h+=`<div class="shopgrid">`+SHOP.map(x=>{const on=set.wall===x.id,v=x.w.v;
 return `<div class="stile" role="button" data-a="shopuse" data-id="${x.id}" style="background:${x.prev||`linear-gradient(150deg,${v['--bg']},${v['--surface']})`};color:${v['--text']}${x.img?';text-shadow:0 1px 4px rgba(0,0,0,.75)':''}"><i class="sdot" style="background:${v['--accent']}"></i><div><b>${x.name}</b><small style="color:${v['--muted']}">${x.sub}</small></div><span class="sbtn" style="background:${v['--accent']};color:${v['--on']}">${on?'Выбрано ✓':'Применить'}</span></div>`}).join('')+`</div>`;
 }
 $('setsheet').innerHTML=h+'</div>';return}
+h+=`<div class="srow" style="display:block"><b>Интерфейс</b><small>Где расположены дни недели и переключатель «Группа / Преподаватель / Аудитория». Стандартный вид — кнопки сверху</small><div class="stabs uim">${[['bottom','Кнопки снизу'],['top','Кнопки сверху']].map(([v,t])=>`<button data-ui="${v}" class="${uiMode===v?'on':''}">${t}</button>`).join('')}</div></div>`;
 h+=row('Основная группа','Уведомления приходят только по ней',`<span class="val">${set.main?esc(set.mainName||set.main):'Выбрать'} ›</span>`,' data-a="main" style="cursor:pointer"');
 h+=row('Уведомления',hint,sw('on'));
 if(set.on){
@@ -1428,6 +1585,7 @@ $('bell').onclick=()=>{setTab='rem';bellSnd();if(!sync.run)sync.msg='';renderSet
 $('set').onclick=async e=>{
 if(e.target===$('set')){$('set').classList.remove('show');return}
 const tb=e.target.closest('[data-tab]');if(tb){setTab=tb.dataset.tab;renderSet();return}
+const ub=e.target.closest('[data-ui]');if(ub){if(ub.dataset.ui!==uiMode){setUi(ub.dataset.ui);renderSet();toast(uiMode==='top'?'Кнопки сверху':'Кнопки снизу','Режим интерфейса изменён')}return}
 const wb=e.target.closest('[data-wall]');
 if(wb){setWallFx(wb.dataset.wall,()=>document.querySelectorAll('.wall').forEach(b=>b.classList.toggle('on',b.dataset.wall===set.wall)));return}
 const wo=e.target.closest('[data-wo]');
@@ -1459,7 +1617,7 @@ set[k]=e.target.type==='checkbox'?e.target.checked:e.target.value;saveSet();
 $('star').onclick=()=>{
 const k=st.ent.group,was=set.main===k;
 set.main=was?'':k;set.mainName=was?'':entName();saveSet();updStar();
-toast(was?'Основная группа снята':`Основная группа: ${set.mainName}`,was?'':set.on?'Напоминания будут приходить по ней':'Включите напоминания — кнопка 🔔 вверху');
+toast(was?'Основная группа снята':`Основная группа: ${set.mainName}`,was?'':set.on?'Напоминания будут приходить по ней':'Включите напоминания — кнопка ⚙️ вверху');
 };
 if(native){
 try{
@@ -1844,12 +2002,30 @@ try{localStorage.removeItem('pmk-slav')}catch(e){}
 runSplash($('splash'));
 /* ===== Окно о новогоднем обновлении: один раз после установки или обновления, после заставки. Только с 1 декабря по 14 января ===== */
 const NY_NEWS_KEY='pmk-ny-news';
+/* ===== Окно о режимах интерфейса: один раз, сразу после первой заставки этой версии ===== */
+const UI_NEWS_KEY='pmk-ui-news';
+function uiNews(){
+try{if(localStorage.getItem(UI_NEWS_KEY)==='1')return}catch(e){return}
+if($('uinews'))return;
+const el=document.createElement('div');el.className='ov';el.id='uinews';
+el.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="Новые режимы интерфейса"><div class="nyn-body"><h3>Новые режимы интерфейса</h3><p>Теперь у приложения несколько режимов. Сейчас включён «Кнопки снизу»: дни и переключатель разделов — под большим пальцем.</p><small>Чтобы вернуть стандартный интерфейс, откройте настройки (⚙️ вверху) и выберите «Кнопки сверху».</small><button class="nyn-main" style="background:var(--accent);color:var(--on,#fff)" data-u="set">Открыть настройки</button><button class="nyn-later" data-u="ok">Понятно</button></div></div>`;
+document.body.appendChild(el);
+void el.offsetWidth;el.classList.add('show');
+el.addEventListener('click',e=>{
+const b=e.target.closest('[data-u]');if(!b&&e.target!==el)return;
+try{localStorage.setItem(UI_NEWS_KEY,'1')}catch(err){}
+el.classList.remove('show');setTimeout(()=>el.remove(),500);
+if(b&&b.dataset.u==='set')setTimeout(()=>$('bell').click(),250);
+});
+}
+setTimeout(uiNews,SP_END+300);
 function nyNews(){
+if($('uinews')||$('set').classList.contains('show')){setTimeout(nyNews,1500);return}   // не перекрываем окно о режимах и открытые настройки
 const d=new Date();
 if(!themesOn||$('nynews')||!(d.getMonth()===11||(d.getMonth()===0&&d.getDate()<15)))return;
 try{if(localStorage.getItem(NY_NEWS_KEY)==='1')return}catch(e){return}
 const el=document.createElement('div');el.className='ov';el.id='nynews';
-el.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="Новогоднее обновление"><div class="nyn-pic" style="background-image:url(${NY_IMG})"></div><div class="nyn-body"><h3>Новогоднее обновление</h3><p>В приложении появилась новая тема «Новый год»: падающий снег, гирлянда и зимняя ночь.</p><small>Тему всегда можно сменить: колокольчик → «Темы».</small><button class="nyn-main" data-n="use">Включить тему</button><button class="nyn-later" data-n="later">Позже</button></div></div>`;
+el.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="Новогоднее обновление"><div class="nyn-pic" style="background-image:url(${NY_IMG})"></div><div class="nyn-body"><h3>Новогоднее обновление</h3><p>В приложении появилась новая тема «Новый год»: падающий снег, гирлянда и зимняя ночь.</p><small>Тему всегда можно сменить: шестерёнка → «Темы».</small><button class="nyn-main" data-n="use">Включить тему</button><button class="nyn-later" data-n="later">Позже</button></div></div>`;
 document.body.appendChild(el);
 void el.offsetWidth;el.classList.add('show');
 el.addEventListener('click',e=>{

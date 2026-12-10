@@ -1212,36 +1212,70 @@ if(j===_wSig)return;_wSig=j;
 PW.save({json:j}).catch(()=>{});
 }catch(e){}
 }
-/* собственные звуки (синтезируются на лету, файлов не нужно) */
-const _tone=(f,t0,d,ty,v,f2)=>{const o=sndCtx.createOscillator(),g=sndCtx.createGain();o.type=ty||'sine';o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+d);
-g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(v||.15,t0+.008);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(sndCtx.destination);o.start(t0);o.stop(t0+d+.03)};
-const synth=(notes,db)=>()=>{const K=Math.pow(10,(db||0)/20);
-if(sndMuted||!sndCtx)return;if(document.documentElement.classList.contains('mc'))return;
-const go=()=>{try{const t=sndCtx.currentTime+.005;notes.forEach(([f,at,d,ty,v,f2])=>_tone(f,t+at,d,ty,(v||.15)*K,f2))}catch(err){}};
-if(sndCtx.state==='running')go();else sndCtx.resume().then(go,()=>{});
-};
-const sTap=synth([[700,0,.05,'triangle',.12]],8.3);
-const sToday=synth([[740,0,.05,'triangle',.13],[1110,.04,.1,'sine',.12]],7.2);
-const sMode=synth([[520,0,.05,'triangle',.13],[780,.045,.08,'triangle',.13]],7.6);
-const sPick=synth([[880,0,.06,'triangle',.13],[1320,.04,.09,'sine',.09]],8.4);
-const sOpen=synth([[300,0,.18,'sine',.13,620]],6.4);
-const sClose=synth([[620,0,.16,'sine',.11,300]],7.8);
-const sTogOn=synth([[620,0,.07,'sine',.15],[930,.05,.1,'sine',.15]],5.1);
-const sTogOff=synth([[740,0,.07,'sine',.14],[490,.05,.1,'sine',.14]],5.7);
-const sStarOn=synth([[1046,0,.09,'sine',.13],[1318,.07,.09,'sine',.12],[1568,.14,.16,'sine',.12]],6.7);
-const sStarOff=synth([[700,0,.12,'sine',.11,420]],7.8);
-const sWall=synth([[440,0,.1,'sine',.1],[554,.06,.14,'sine',.1]],8.6);
-const sOk=synth([[523,0,.14,'sine',.13],[659,.09,.14,'sine',.13],[784,.18,.24,'sine',.13]],10.3);
-const sErr=synth([[200,0,.18,'sawtooth',.08,140],[170,.13,.24,'sawtooth',.08,110]],16.1);
-/* звук заставки: два мягких «колокольчика» вверх при появлении названия и один чистый звон при посадке логотипа */
-const _bell=(f,t0,v,d)=>{_tone(f,t0,d||1.4,'sine',v);_tone(f*2.01,t0,(d||1.4)*.45,'sine',v*.28);_tone(f*3.97,t0,(d||1.4)*.18,'sine',v*.1)};
+/* ===== Собственные звуки интерфейса (HTML_REV 30): физическая модель «удар по материалу» — дерево, войлок, металл, бумага — вместо простых синусов ===== */
+let _fx=null;
+function _fxInit(){
+if(_fx&&_fx.c===sndCtx)return _fx;
+const c=sndCtx,sr=c.sampleRate;
+const nb=c.createBuffer(1,sr,sr),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+// маленькая комната: стерео-хвост, который темнеет со временем
+const L=Math.floor(sr*.9),ir=c.createBuffer(2,L,sr);
+for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);let lp=0;for(let i=0;i<L;i++){const t=i/sr;lp+=((Math.random()*2-1)-lp)*(.1+.65*Math.exp(-t/.08));d[i]=lp*Math.exp(-t/.24)*(i<sr*.005?i/(sr*.005):1)}}
+const out=c.createGain(),sh=c.createWaveShaper(),cur=new Float32Array(1024);
+for(let i=0;i<1024;i++){const x=i/511.5-1;cur[i]=Math.tanh(x*1.6)/Math.tanh(1.6)}sh.curve=cur;   // мягкое насыщение — теплее
+const tone=c.createBiquadFilter();tone.type='lowpass';tone.frequency.value=10000;tone.Q.value=.5;
+const cv=c.createConvolver(),wet=c.createGain();cv.buffer=ir;wet.gain.value=.14;
+out.connect(sh);sh.connect(tone);tone.connect(c.destination);tone.connect(cv);cv.connect(wet);wet.connect(c.destination);
+return _fx={c,nb,out};
+}
+const _rnd=(a)=>1+(Math.random()*2-1)*a;   // чуть разные высота и сила при каждом нажатии — не «пулемёт» одинаковых звуков
+function _dst(g,pan){const {c,out}=_fx;if(pan&&c.createStereoPanner){const p=c.createStereoPanner();p.pan.value=pan;g.connect(p);p.connect(out)}else g.connect(out)}
+function _mode(f,t,dec,a,pan,bend,att){const {c}=_fx,o=c.createOscillator(),g=c.createGain();
+o.frequency.setValueAtTime(f*(1+(bend||0)),t);if(bend)o.frequency.exponentialRampToValueAtTime(f,t+.007);
+g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+(att||.0012));g.gain.setTargetAtTime(0,t+(att||.0012),dec);
+o.connect(g);_dst(g,pan);o.start(t);o.stop(t+(att||0)+dec*7+.03)}
+function _nz(t,d,type,f,q,a,att,tau,f2,pan){const {c,nb}=_fx,s=c.createBufferSource(),bf=c.createBiquadFilter(),g=c.createGain();
+s.buffer=nb;bf.type=type;bf.frequency.setValueAtTime(f,t);if(f2)bf.frequency.exponentialRampToValueAtTime(f2,t+d);bf.Q.value=q;
+g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+att);g.gain.setTargetAtTime(0,t+att,tau);
+s.connect(bf);bf.connect(g);_dst(g,pan);s.start(t,Math.random()*.5,att+tau*7+.02)}
+// материалы
+const _wood=(t,p,v,pan)=>{p*=_rnd(.015);_nz(t,.004,'highpass',2200,.7,.35*v,.0004,.0006,0,pan);
+[[1180,.016,1],[2710,.008,.42],[4330,.0045,.18],[176,.011,.55]].forEach(([f,d,a])=>_mode(f*p,t+.0004,d,a*.32*v,pan,.04))};
+const _tick=(t,p,v,pan)=>{p*=_rnd(.02);_nz(t,.003,'highpass',3500,.7,.3*v,.0003,.0004,0,pan);
+[[3250,.006,1],[5870,.0035,.5],[8420,.002,.25]].forEach(([f,d,a])=>_mode(f*p,t+.0003,d,a*.28*v,pan))};
+const _thunk=(t,p,v,pan)=>{_nz(t,.006,'bandpass',600*p,.8,.3*v,.0008,.001,0,pan);
+[[212,.045,1],[640,.022,.45],[1390,.01,.2]].forEach(([f,d,a])=>_mode(f*p,t,d,a*.34*v,pan,.06))};
+const _bar=(t,f,v,pan,len)=>{len=len||1;f*=_rnd(.003);   // брусок маримбы под войлочной колотушкой: обертоны 1 : 3.93 : 9.2
+_nz(t,.006,'lowpass',2500,.6,.55*v,.0015,.0018,0,pan);
+[[1,.48,1],[2,.22,.07],[3.93,.085,.32],[9.2,.022,.12]].forEach(([k,d,a])=>_mode(f*k,t,d*len,a*.3*v,pan,.006));
+_mode(f*1.003,t,.6*len,.055*v,pan,0,.02)};   // резонатор под бруском: живое биение
+const _air=(t,f1,f2,d,v,pan)=>_nz(t,d,'bandpass',f1,.9,.5*v,d*.35,d*.28,f2,pan);   // шорох бумаги/воздуха
+function _play(fn,db){return()=>{if(sndMuted||!sndCtx)return;if(document.documentElement.classList.contains('mc'))return;
+const v=Math.pow(10,(db||0)/20)*_rnd(.08);
+const go=()=>{try{_fxInit();fn(sndCtx.currentTime+.005,v)}catch(err){}};
+if(sndCtx.state==='running')go();else sndCtx.resume().then(go,()=>{})}}
+const sTap=_play((t,v)=>_wood(t,1.12,v),-11.9);
+const sToday=_play((t,v)=>{_wood(t,.95,v*.8);_bar(t+.045,1174.66,v*.55,.1,.35)},-5.4);
+const sMode=_play((t,v)=>{_tick(t,1,v*.5);_wood(t+.012,1.3,v*.75)},-7.8);
+const sPick=_play((t,v)=>_bar(t,880,v*.75,0,.3),-10.6);
+const sOpen=_play((t,v)=>{_air(t,700,2600,.16,v,-.15);_thunk(t+.1,1.25,v*.4,.1)},0.9);
+const sClose=_play((t,v)=>{_air(t,2400,700,.14,v*.9,.15);_wood(t+.11,.8,v*.45,-.1)},0.4);
+const sTogOn=_play((t,v)=>{_tick(t,1,v*.6);_tick(t+.026,1.12,v*.75);_wood(t+.03,1.55,v*.5)},-5.5);
+const sTogOff=_play((t,v)=>{_tick(t,.95,v*.6);_wood(t+.022,.9,v*.6)},-5.5);
+const sStarOn=_play((t,v)=>{_bar(t,1046.5,v*.7,-.12,.45);_bar(t+.075,1567.98,v*.6,.14,.6)},-7.8);
+const sStarOff=_play((t,v)=>_bar(t,698.46,v*.7,0,.22),-9.8);
+const sWall=_play((t,v)=>{_air(t,1200,3000,.12,v*.6);_bar(t+.05,659.25,v*.6,0,.4)},-8.8);
+const sOk=_play((t,v)=>{_bar(t,783.99,v*.75,-.12,.6);_bar(t+.1,1174.66,v*.62,.12,.7)},-2.6);
+const sErr=_play((t,v)=>{_thunk(t,.8,v);_thunk(t+.13,.7,v*.85);_wood(t+.13,.5,v*.3)},-6.8);
+/* звук заставки: два удара по деревянным брускам при появлении названия и тёплый аккорд, когда логотип встаёт на место */
 function splashSnd(){
 if(sndMuted||!sndCtx)return;
-const go=()=>{try{
-const t=sndCtx.currentTime+.05,K=Math.pow(10,11.5/20);
-_bell(659.25,t+.45,.09*K,1.1);   // ми
-_bell(987.77,t+.68,.08*K,1.3);   // си (квинта вверх)
-_bell(1318.5,t+2.92,.11*K,1.6);  // ми октавой выше — логотип встал на место
+const go=()=>{try{_fxInit();
+const t=sndCtx.currentTime+.05,v=Math.pow(10,-.5/20);
+_bar(t+.45,659.25,v*.62,-.15,1.6);   // ми
+_bar(t+.68,987.77,v*.55,.15,1.8);    // си (квинта вверх)
+_bar(t+2.92,1318.5,v*.6,0,2.2);      // ми октавой выше — логотип встал на место
+_bar(t+2.925,329.63,v*.35,0,2.4);    // мягкая опора снизу
 }catch(err){}};
 if(sndCtx.state==='running')go();
 else Promise.race([sndCtx.resume(),new Promise(r=>setTimeout(r,400))]).then(()=>{if(sndCtx.state==='running')go()},()=>{});
@@ -1251,7 +1285,7 @@ const t=e.target;if(!t||!t.closest||t.closest('#dev'))return;
 if(t.id==='ov'||t.id==='set'){sClose();return}
 if(t.closest('#days,#bell,#snd'))return;   // у них свои звуки
 if(t.closest('.today'))return sToday();
-if(t.closest('#seg button,#set [data-lead],#set [data-pw],#set [data-wo]'))return sMode();
+if(t.closest('#seg button,#set [data-lead],#set [data-pw],#set [data-wo],#set [data-ui],#set [data-tab]'))return sMode();
 if(t.closest('#pick'))return sOpen();
 if(t.closest('#list button'))return sPick();
 if(t.closest('#star')){setTimeout(()=>(set.main&&set.main===st.ent.group?sStarOn:sStarOff)(),0);return}

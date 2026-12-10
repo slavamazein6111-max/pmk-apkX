@@ -69,13 +69,33 @@ html.mc .d-i{display:none}
 
 /* ===== Заставка (по видно) ===== */
 .splash{position:fixed;inset:0;z-index:100;pointer-events:none}
-.sp-t{position:absolute;left:50%;top:47%;white-space:nowrap;font-family:var(--fw);font-stretch:125%;font-weight:800;font-size:44px;line-height:1;letter-spacing:-.04em;color:#fff;transform:translate(-50%,-50%);transform-origin:0 0;will-change:transform,opacity;visibility:hidden}
+.sp-t{position:absolute;left:50%;top:47%;white-space:nowrap;font-family:var(--fw);font-stretch:125%;font-weight:700;font-size:44px;line-height:1;letter-spacing:-.01em;color:#fff;transform:translate(-50%,-50%);transform-origin:0 0;will-change:transform,opacity;visibility:hidden}
 .sp-t.rdy{visibility:visible}
-.sp-t.go{transition:transform 1s cubic-bezier(.4,.1,.1,1)}
+.sp-t.go{transition:transform 1s cubic-bezier(.65,0,.22,1)}
 .sp-t.fade{opacity:0;transition:transform 1s cubic-bezier(.4,.1,.1,1),opacity .25s linear}
-.sp-c{display:inline-block;opacity:0;animation:spC .5s cubic-bezier(.22,.8,.25,1) var(--d,0s) both}
+.sp-c{display:inline-block;opacity:0;animation:spC .95s cubic-bezier(.2,1.18,.3,1) var(--d,0s) both}
 .sp-c.k{color:var(--acc2,#ff9a9d)}
-@keyframes spC{0%{opacity:0;filter:blur(.14em);transform:translate3d(0,.14em,0)}50%{opacity:1}100%{opacity:1;filter:blur(0);transform:none}}
+/* заставка (HTML_REV 30): буквы выезжают снизу из-под «шторки» слова, пропорции как у логотипа в шапке — посадка без скачка */
+.sp-w{display:inline-block;overflow:hidden;vertical-align:top;padding:.08em .03em .16em;margin:-.08em -.03em -.16em}
+.sp-w.k{margin-left:calc(.375em - .03em);font-weight:600}
+@keyframes spC{0%{opacity:0;transform:translate3d(0,125%,0) rotate(7deg)}25%{opacity:1}100%{opacity:1;transform:none}}
+.sp-g{position:absolute;left:50%;top:47%;width:130vmin;height:130vmin;margin:-65vmin 0 0 -65vmin;border-radius:50%;background:radial-gradient(closest-side,rgba(255,120,130,.24),transparent 72%);background:radial-gradient(closest-side,color-mix(in srgb,var(--acc2,#ff9a9d) 26%,transparent),transparent 72%);opacity:0;transform:scale(.6);animation:spG 1.9s cubic-bezier(.22,.8,.25,1) .1s forwards}
+.sp-g.out{animation:spGo .8s ease-out forwards}
+@keyframes spG{0%{opacity:0;transform:scale(.6)}38%{opacity:.75;transform:scale(.92)}52%{opacity:1;transform:scale(1.04)}100%{opacity:.85;transform:none}}   /* вспышка ярче в момент «ПМК» */
+@keyframes spGo{from{opacity:1}to{opacity:0;transform:scale(1.15)}}
+.sp-l{position:absolute;left:50%;width:min(44vw,210px);height:2px;transform:translateX(-50%);border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden;opacity:0;animation:spLi .45s ease-out 1s forwards}
+.sp-l::after{content:'';position:absolute;inset:0;border-radius:inherit;background:var(--acc2,#ff9a9d);transform:scaleX(0);transform-origin:0 50%;animation:spLf .85s cubic-bezier(.65,0,.35,1) 1.08s forwards}
+.sp-l.out{animation:spLo .3s ease-in forwards}
+@keyframes spLi{to{opacity:1}}
+/* блик: цветная волна проходит по надписи после появления — белые буквы на миг розовеют, «ПМК» вспыхивает белым */
+.sp-s{position:absolute;left:0;top:0;white-space:nowrap;pointer-events:none;color:transparent;background:linear-gradient(105deg,transparent 36%,var(--acc2,#ff9a9d) 45%,#fff 50%,var(--acc2,#ff9a9d) 55%,transparent 64%) 160% 0/260% 100% no-repeat;-webkit-background-clip:text;background-clip:text;animation:spS .85s cubic-bezier(.45,0,.25,1) 1.2s both}
+.sp-s .sp-w{color:transparent}
+@keyframes spS{from{background-position:160% 0}to{background-position:-60% 0}}
+.brand .beta.pop{animation:betaPop .45s ease-out .1s both}
+@keyframes betaPop{from{opacity:0}}
+@keyframes spLf{to{transform:none}}
+@keyframes spLo{from{opacity:1;transform:translateX(-50%)}to{opacity:0;transform:translateX(-50%) scaleX(.5)}}
+@media (prefers-reduced-motion:reduce){.sp-s{display:none}.sp-c,.sp-g,.sp-l,.sp-l::after{animation-duration:.01s!important;animation-delay:0s!important}}
 .sp-b{position:absolute;left:0;right:0;top:56%;text-align:center;font-family:var(--fw);font-stretch:125%;font-weight:700;font-size:13px;letter-spacing:.5em;text-indent:.5em;text-transform:lowercase;color:rgba(255,255,255,.62);opacity:0;animation:spB .9s cubic-bezier(.22,.8,.25,1) 1s forwards}
 .sp-b.out{animation:spBo .45s ease-in forwards}
 @keyframes spB{from{opacity:0;transform:translate3d(0,8px,0);letter-spacing:.7em}to{opacity:1;transform:none;letter-spacing:.5em}}
@@ -109,7 +129,7 @@ body.rev header{transition:opacity .45s ease-out}
 body.rev .acts{transition:opacity .55s ease-out,transform .8s cubic-bezier(.22,.8,.25,1)}
 body.rev .seg{transition:opacity .55s ease-out .12s,transform .8s cubic-bezier(.22,.8,.25,1) .12s}
 body.rev .days{transition:opacity .55s ease-out .24s,transform .8s cubic-bezier(.22,.8,.25,1) .24s}
-body.rev main{transition:opacity .6s ease-out .38s,transform .8s cubic-bezier(.22,.8,.25,1) .38s}
+body.rev main{transition:opacity .6s ease-out .6s,transform .8s cubic-bezier(.22,.8,.25,1) .6s}   /* контент проявляется, когда надпись уже пролетела над ним */
 .brand{transition:opacity .25s linear}
 .brand i{color:var(--acc2)}
 @media (prefers-reduced-motion:reduce){.sp-c{animation-duration:.01s}}
@@ -2002,22 +2022,32 @@ function runSplash(sp){
 if(document.documentElement.classList.contains('mc'))return runSplashMC(sp);
 const t=sp.querySelector('.sp-t'),B=document.body;
 // буквы: каждая проявляется волной слева направо (как в видео)
-const parts=[...t.childNodes].map(n=>({txt:n.textContent,k:n.nodeType===1}));
+const parts=[...t.childNodes].map(n=>({txt:n.textContent.trim(),k:n.nodeType===1})).filter(p=>p.txt);
 t.textContent='';
-parts.forEach(p=>[...p.txt].forEach(ch=>{
-if(ch===' '){t.appendChild(document.createTextNode(' '));return}
-const c=document.createElement('span');c.className='sp-c'+(p.k?' k':'');c.textContent=ch;t.appendChild(c)}));
+// каждое слово — своя «шторка», буквы выезжают из-под неё; «ПМК» отделено как в шапке (без пробела, отступом)
+parts.forEach(p=>p.txt.split(/\s+/).forEach((wd,wi)=>{
+if(wi)t.appendChild(document.createTextNode(' '));
+const w=document.createElement('span');w.className='sp-w'+(p.k?' k':'');
+[...wd].forEach(ch=>{const c=document.createElement('span');c.className='sp-c'+(p.k?' k':'');c.textContent=ch;w.appendChild(c)});
+t.appendChild(w)}));
+const shine=document.createElement('span');shine.className='sp-s';shine.setAttribute('aria-hidden','true');
+[...t.childNodes].forEach(n=>{if(n.nodeType===3){shine.appendChild(document.createTextNode(n.textContent));return}const w=document.createElement('span');w.className=n.className;w.textContent=n.textContent;shine.appendChild(w)});
+t.appendChild(shine);
+const glow=document.createElement('div');glow.className='sp-g';sp.insertBefore(glow,t);
+const line=document.createElement('div');line.className='sp-l';sp.appendChild(line);
 const fit=()=>{
 t.style.fontSize='100px';
 const w=t.getBoundingClientRect().width||1;
 t.style.fontSize=(100*Math.min(innerWidth*.776,560)/w)+'px';
 const bb=sp.querySelector('.sp-b');if(bb)bb.style.top=(t.getBoundingClientRect().bottom+12)+'px';
+line.style.top=(t.getBoundingClientRect().bottom+26)+'px';
 };
 fit();
 const cs=[...t.querySelectorAll('.sp-c')];
 try{splashSnd()}catch(e){}
 const tw=t.getBoundingClientRect().width||1,l0=t.getBoundingClientRect().left;
-cs.forEach(c=>{const f=Math.max(0,(c.getBoundingClientRect().left-l0)/tw);c.style.setProperty('--d',(.43+f*.7).toFixed(3)+'s')});
+// «Расписание» — быстрой волной (под первый звук), «ПМК» — чуть позже и весомее (под второй)
+let ni=0,ki=0;cs.forEach(c=>c.style.setProperty('--d',(c.classList.contains('k')?.62+(ki++)*.07:.3+(ni++)*.032).toFixed(3)+'s'));
 t.classList.add('rdy');
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(!t.classList.contains('go'))fit()});
 setTimeout(()=>{
@@ -2026,11 +2056,23 @@ rg.setStartBefore(br.firstChild);rg.setEndAfter(br.querySelector('i'));
 const b=rg.getBoundingClientRect(),k=b.width/r.width;
 t.style.left=r.left+'px';t.style.top=r.top+'px';t.style.transform='none';
 void t.offsetWidth;
-t.classList.add('go');
-t.style.transform=`translate(${b.left-r.left}px,${b.top+b.height/2-r.top-r.height*k/2}px) scale(${k})`;
+const dx=b.left-r.left,dy=b.top+b.height/2-r.top-r.height*k/2,fin=`translate(${dx}px,${dy}px) scale(${k})`;
+if(t.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+// полёт по дуге: вверх уходит чуть раньше, чем влево, — путь изогнутый и живой, а не по линейке
+const io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,fr=[];
+for(let i=0;i<=30;i++){const q=i/30,ex=io(q),ey=io(Math.min(1,q*1.18)),es=io(q);
+fr.push({transform:`translate(${(dx*ex).toFixed(2)}px,${(dy*ey).toFixed(2)}px) scale(${(1+(k-1)*es).toFixed(4)})`})}
+t.style.transform=fin;t.animate(fr,{duration:1000,easing:'linear'});
+}else{t.classList.add('go');t.style.transform=fin}
 B.classList.remove('pre');B.classList.add('rev');const bb=sp.querySelector('.sp-b');if(bb)bb.classList.add('out');
+glow.classList.add('out');line.classList.add('out');
 },SP_FLY);
-setTimeout(()=>{B.classList.remove('hb');t.classList.add('fade');setTimeout(()=>{sp.remove();setTimeout(()=>B.classList.remove('rev'),300)},260)},SP_END);
+setTimeout(()=>{
+// надпись уже стоит ровно на месте логотипа: подменяем её настоящим логотипом в один кадр, без «двойного» текста
+const br=document.querySelector('.brand');if(br)br.style.transition='none';
+B.classList.remove('hb');if(br)void br.offsetWidth;sp.remove();
+const be=br&&br.querySelector('.beta');if(be){be.classList.add('pop');setTimeout(()=>be.classList.remove('pop'),700)}
+requestAnimationFrame(()=>{if(br)br.style.transition=''});setTimeout(()=>B.classList.remove('rev'),300)},SP_END);
 }
 try{localStorage.removeItem('pmk-slav')}catch(e){}
 runSplash($('splash'));

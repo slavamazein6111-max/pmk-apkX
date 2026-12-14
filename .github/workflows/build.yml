@@ -38,15 +38,15 @@ jobs:
           MODE: ${{ steps.cfg.outputs.mode }}
         run: |
           LAST=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 1 --json tagName -q '.[0].tagName' || true)
-          N=$(printf '%s' "$LAST" | sed -nE 's/^v0\.5\.([0-9]+)$/\1/p')
+          N=$(printf '%s' "$LAST" | sed -nE 's/^v0\.6\.([0-9]+)$/\1/p')
           if [ "$MODE" = "release" ]; then
             if [ -n "$N" ]; then NEXT=$(( N + 1 )); else NEXT=0; fi
           else
             # тестовая сборка: номер версии не растёт, остаётся как у последнего релиза
             if [ -n "$N" ]; then NEXT=$N; else NEXT=0; fi
           fi
-          echo "VERSION_NAME=0.5.$NEXT" >> "$GITHUB_ENV"
-          echo "режим: $MODE, последний релиз: ${LAST:-нет}, версия сборки: 0.5.$NEXT"
+          echo "VERSION_NAME=0.6.$NEXT" >> "$GITHUB_ENV"
+          echo "режим: $MODE, последний релиз: ${LAST:-нет}, версия сборки: 0.6.$NEXT"
       - uses: actions/setup-node@v4
         with:
           node-version: 22

@@ -631,6 +631,24 @@ button,.stile,.d{touch-action:manipulation}
 /* пока открыта шторка, фон и текущая пара не анимируются */
 html.ovl .row.now *,html.ovl .row.now *::before,html.ovl .row.now *::after,html.ovl .aur i,html.ovl body::before{animation-play-state:paused!important}
 </style>
+<style id="perf-final">
+/* ===== финальная оптимизация (HTML_REV 34+) ===== */
+/* 1. Бесконечные анимации background-position на кнопках, плашках и полосках не идут через GPU: каждый кадр перерисовывались все .btn/.seg-i/.d-i/.bar i. Блик убран, анимируется только то, что дёшево */
+html:not(.mc):not(.ny) .seg-i,html:not(.mc):not(.ny) .d-i,html:not(.mc):not(.ny) .btn{animation:none!important;background-size:0 0!important}
+html:not(.mc):not(.ny) .bar:not(.brk) i{animation:none!important;background-size:100% 100%!important;background-position:0 0!important}
+/* 2. Большой фон: растр кэшируется один раз, двигается только слой; на слабых телефонах стоит */
+html:not(.mc):not(.ny) body::before{will-change:transform;backface-visibility:hidden}
+html.lite body::before,html.lite .snow i,html.lite .garland i{animation:none!important}
+/* 3. Свечение текущей пары: тяжёлая тень остаётся статичной, мигает только opacity на своём слое */
+.row.now:not(.kl):not(.brk) .c::before,.row.now:not(.kl):not(.brk) .c::after{will-change:opacity}
+/* 4. Всё анимированное и декоративное замирает, когда вкладка не видна */
+html.hid *,html.hid *::before,html.hid *::after{animation-play-state:paused!important}
+/* 5. Карточки расписания перерисовываются независимо друг от друга */
+#out .row{contain:layout style}
+</style>
+<script>
+(function(){var r=document.documentElement;function f(){r.classList.toggle('hid',document.hidden)}document.addEventListener('visibilitychange',f);f()})();
+</script>
 </head>
 <body class="pre hb">
 <div class="aur" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -788,7 +806,7 @@ try{set={...set,...JSON.parse(localStorage.getItem('pmk-set')||'{}')}}catch(e){}
 set.pred=false;
 if(set.wall==='minecraft'){set.wall='auto';try{localStorage.setItem('pmk-set',JSON.stringify(set))}catch(e){}}   // событие закончилось: возвращаем обычные обои
 document.addEventListener('visibilitychange',()=>document.documentElement.classList.toggle('hid',document.hidden));
-const APP_VERSION='0.5.2';const APP_CHANNEL='release';const APP_OTA='0';const BETA_LABEL=APP_CHANNEL==='test'?'test':'beta';document.querySelectorAll('.beta').forEach(e=>{e.textContent=BETA_LABEL});const UI_VERSION='0.5.11';
+const APP_VERSION='0.5.2';const APP_CHANNEL='release';const APP_OTA='0';const BETA_LABEL=APP_CHANNEL==='test'?'test':'beta';document.querySelectorAll('.beta').forEach(e=>{e.textContent=BETA_LABEL});const UI_VERSION='0.6';
 const TG_URL='https://t.me/slvdevvv';
 const hx=h=>{h=h.replace('#','');if(h.length==3)h=[...h].map(c=>c+c).join('');return[0,2,4].map(i=>parseInt(h.slice(i,i+2),16))};
 const mix=(a,b,t)=>{const A=hx(a),B=hx(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};

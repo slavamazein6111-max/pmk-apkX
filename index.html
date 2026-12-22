@@ -614,15 +614,17 @@ html:not(.mc):not(.ny) .seg-i,html:not(.mc):not(.ny) .d-i,html:not(.mc):not(.ny)
 }
 </style>
 <style id="perf-fix-2">
-/* 1. Блик и перелив полос: перерисовка около 24 раз в секунду вместо каждого кадра */
-html:not(.mc):not(.ny) .seg-i,html:not(.mc):not(.ny) .d-i,html:not(.mc):not(.ny) .btn{animation-timing-function:steps(96)!important}
-html:not(.mc):not(.ny) .bar:not(.brk) i{animation-timing-function:steps(68)}
-/* 2. Фон и свечение текущей пары: отдельные слои видеокарты */
+/* Перерисовка каждый кадр убрана: перелив статичный, блик на кнопках двигается только через transform */
+html:not(.mc):not(.ny) .seg-i,html:not(.mc):not(.ny) .d-i,html:not(.mc):not(.ny) .btn,html:not(.mc):not(.ny) .bar:not(.brk) i{animation:none!important}
+html:not(.mc):not(.ny) .btn{background-image:none!important;overflow:hidden}
+html:not(.mc):not(.ny) .bar:not(.brk) i{background-size:100% 100%}
+@media (prefers-reduced-motion:no-preference){
+html:not(.mc):not(.ny) :where(.btn){position:relative}
+html:not(.mc):not(.ny) .btn::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 25%,color-mix(in srgb,var(--duo,#a3206f) 45%,transparent) 50%,transparent 75%);transform:translateX(-100%);animation:shineX 4s linear infinite;will-change:transform}
+@keyframes shineX{to{transform:translateX(100%)}}
+}
 html:not(.mc):not(.ny) body::before{will-change:transform}
 .row.now:not(.kl):not(.brk) .c::before,.row.now:not(.kl):not(.brk) .c::after{will-change:opacity}
-/* 3. Пока идёт прокрутка, переход или открыто окно, фон и блики замирают */
-html.scr:not(.mc):not(.ny) body::before,html.busy:not(.mc):not(.ny) body::before,html.ovl:not(.mc):not(.ny) body::before,
-html.scr:not(.mc):not(.ny) .bar i,html.scr:not(.mc):not(.ny) .btn{animation-play-state:paused!important}
 </style>
 
 <style>

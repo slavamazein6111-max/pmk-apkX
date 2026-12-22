@@ -613,6 +613,18 @@ html:not(.mc):not(.ny) .seg-i,html:not(.mc):not(.ny) .d-i,html:not(.mc):not(.ny)
 @keyframes duoFlow{from{background-position:0 0}to{background-position:-200% 0}}
 }
 </style>
+<style id="perf-fix-2">
+/* 1. Блик и перелив полос: перерисовка около 24 раз в секунду вместо каждого кадра */
+html:not(.mc):not(.ny) .seg-i,html:not(.mc):not(.ny) .d-i,html:not(.mc):not(.ny) .btn{animation-timing-function:steps(96)!important}
+html:not(.mc):not(.ny) .bar:not(.brk) i{animation-timing-function:steps(68)}
+/* 2. Фон и свечение текущей пары: отдельные слои видеокарты */
+html:not(.mc):not(.ny) body::before{will-change:transform}
+.row.now:not(.kl):not(.brk) .c::before,.row.now:not(.kl):not(.brk) .c::after{will-change:opacity}
+/* 3. Пока идёт прокрутка, переход или открыто окно, фон и блики замирают */
+html.scr:not(.mc):not(.ny) body::before,html.busy:not(.mc):not(.ny) body::before,html.ovl:not(.mc):not(.ny) body::before,
+html.scr:not(.mc):not(.ny) .bar i,html.scr:not(.mc):not(.ny) .btn{animation-play-state:paused!important}
+</style>
+
 <style>
 /* экономия батареи: мягкие эффекты перерисовываются 15–30 раз в секунду вместо каждого кадра */
 html:not(.mc):not(.ny) .row.now:not(.kl):not(.brk) .card{animation-timing-function:steps(24)!important}
@@ -975,7 +987,7 @@ const h=document.querySelector('#out .hero');if(!h)return;
 const a=+h.dataset.a,b=+h.dataset.b,m=nowF();if(m>=b){render();return}
 const s=Math.ceil((b-m)*60),p=n=>String(n).padStart(2,'0'),H=Math.floor(s/3600);
 h.querySelector('b').textContent=(H?H+':'+p(Math.floor(s/60)%60):Math.floor(s/60))+':'+p(s%60);
-h.firstChild.style.setProperty('--p',barPct(a,b,m)+'%');
+const v=barPct(a,b,m).toFixed(1)+'%';if(h.__p!==v){h.__p=v;h.firstChild.style.setProperty('--p',v)}   // кольцо перерисовывается только при заметном изменении
 }
 setInterval(heroTick,1000);
 function render(){

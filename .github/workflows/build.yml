@@ -15,6 +15,26 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+      - name: Unpack app zip
+        run: |
+          shopt -s nullglob
+          ZIPS=(*.zip)
+          if [ ${#ZIPS[@]} -eq 0 ]; then echo "::error::В корне репозитория нет zip-архива (app.zip)"; exit 1; fi
+          if [ -f app.zip ]; then ZIP=app.zip
+          elif [ ${#ZIPS[@]} -eq 1 ]; then ZIP="${ZIPS[0]}"
+          else echo "::error::Архивов несколько: ${ZIPS[*]}. Оставьте один или назовите нужный app.zip"; exit 1; fi
+          TMP=$(mktemp -d)
+          unzip -q "$ZIP" -d "$TMP"
+          # index.html может лежать в корне архива или внутри папки
+          SRC=$(find "$TMP" -name index.html -not -path '*/__MACOSX/*' -printf '%d %h\n' | sort -n | head -n1 | cut -d' ' -f2-)
+          if [ -z "$SRC" ]; then echo "::error::В $ZIP нет index.html"; exit 1; fi
+          # старые распакованные файлы не должны попасть в сборку
+          rm -rf index.html media runners ./*.png
+          # build.config.json из корня репозитория главнее того, что в архиве
+          if [ -f build.config.json ]; then rm -f "$SRC/build.config.json"; fi
+          rm -rf "$SRC/.github"
+          cp -a "$SRC/." .
+          echo "Распакован $ZIP:"; ls
       - name: Read build config
         id: cfg
         run: |

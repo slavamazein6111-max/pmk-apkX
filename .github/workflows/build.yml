@@ -244,6 +244,13 @@ jobs:
                   super.onCreate(savedInstanceState);
                   // игнорируем системный размер шрифта, чтобы текст не раздувался на других телефонах
                   getBridge().getWebView().getSettings().setTextZoom(100);
+                  // максимальная частота экрана (90/120 Гц) при том же разрешении
+                  android.view.Display.Mode cur = getWindowManager().getDefaultDisplay().getMode(), best = cur;
+                  for (android.view.Display.Mode md : getWindowManager().getDefaultDisplay().getSupportedModes())
+                      if (md.getPhysicalWidth() == cur.getPhysicalWidth() && md.getPhysicalHeight() == cur.getPhysicalHeight() && md.getRefreshRate() > best.getRefreshRate()) best = md;
+                  android.view.WindowManager.LayoutParams lp = getWindow().getAttributes();
+                  lp.preferredDisplayModeId = best.getModeId();
+                  getWindow().setAttributes(lp);
                   // без «резинки»/свечения при свайпе и без меню по долгому нажатию — чтобы не было видно, что это веб-страница
                   getBridge().getWebView().setOverScrollMode(android.view.View.OVER_SCROLL_NEVER);
                   getBridge().getWebView().setLongClickable(false);
